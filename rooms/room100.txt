@@ -4,13 +4,13 @@ X         X
 X H       X
 X         X
 X         X
-X          X
+X         X
 X         X
 XX        X
 X  xx   ggX
 XXXXXXXXXXX
 
-baba,3,3,r
+baba,2,2,r
 box,3,4
 box,3,5
 wordBox,5,3

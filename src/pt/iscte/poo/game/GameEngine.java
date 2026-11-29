@@ -2,7 +2,6 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -52,12 +51,11 @@ public class GameEngine implements Observer {
         return rules;
     }
 
-
-
     private void loadRoom() {
         File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");
         if (!f.exists()) {
             invalidLevel("o ficheiro " + f.getName() + " nao existe");
+            return;
         }
 
         try {
@@ -65,9 +63,10 @@ public class GameEngine implements Observer {
             ImageGUI.getInstance().clearImages();
             ImageGUI.getInstance().addImages(currentRoom.getObjects());
             moves = 0;
+            rules.update(currentRoom);
             updateStatus();
         } catch (IOException | NumberFormatException e) {
-            ImageGUI.getInstance().showMessage("Nivel invalido", e.getMessage());
+            invalidLevel(e.getMessage());
             n++;
             loadRoom();
         }
@@ -126,7 +125,6 @@ public class GameEngine implements Observer {
             }
         }
 
-
         if (currentRoom != null && !gameOver) {
             int t = ImageGUI.getInstance().getTicks();
             while (lastTickProcessed < t) {
@@ -166,6 +164,8 @@ public class GameEngine implements Observer {
         if (rules.hasConflict()) {
             requestRestart();
         }
+
+        updateStatus();
     }
 
     public Baba getPlayer() {

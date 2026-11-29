@@ -31,5 +31,4 @@ public class Wall extends StaticObject {
         r.removeObject(this);
         r.addToGame(new CrackedWall(getPosition()));
     }
-    
 }

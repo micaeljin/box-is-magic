@@ -17,5 +17,4 @@ public class Grass extends StaticObject {
     public int getLayer() {
         return 1;
     }
-
 }

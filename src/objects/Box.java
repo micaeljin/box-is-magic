@@ -1,6 +1,5 @@
 package objects;
 
-
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.RuleManager;
 import pt.iscte.poo.utils.Point2D;
@@ -29,7 +28,7 @@ public class Box extends PushableObject implements Interactable{
 
     @Override 
     public boolean isTransposable() {
-        return !rules().isActive(Property.STOP);
+        return !rules().isActive(Property.STOP) || inHole;
     }
 
     @Override 
@@ -37,7 +36,7 @@ public class Box extends PushableObject implements Interactable{
         return !inHole && rules().isActive(Property.MOVE);
     }
 
-    @Override 
+    @Override
     public void fallInto(Hole hole) {
         hole.cover();
         inHole = true;

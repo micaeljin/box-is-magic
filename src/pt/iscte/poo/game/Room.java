@@ -18,7 +18,7 @@ import objects.Grass;
 import objects.Wall;
 import objects.CrackedWall;
 import objects.Hole;
-
+import objects.MovableObject;
 import objects.Rock;
 import objects.Flag;
 import objects.Box;
@@ -76,16 +76,6 @@ public class Room {
         return res;
     }
 
-    // public boolean canMove(Point2D position) {
-    //     List<GameObject> objs = getObjectsAt(position);
-    //     for (GameObject obj: objs) {
-    //         if (!obj.isTransposable()) {
-    //             return false;
-    //         }
-    //     }
-    //     return true;
-    // }
-
     private static GameObject createStaticObject(char c, Point2D p) {
         if (c == 'X') {
             return new Wall(p);
@@ -126,9 +116,6 @@ public class Room {
         }
     }
     
-
-
-
     public static Room readRoom(File f) throws IOException, NumberFormatException {
         Room r = new Room();
         r.setName(f.getName());
@@ -216,8 +203,10 @@ public class Room {
                 // nao pode haver nada nao transponivel nessa posicao (paredes ou outros objetos ja colocados)
                 Point2D p = new Point2D(x, y);
                 for (GameObject o : r.getObjectsAt(p)) {
-                    if (!o.isTransposable()) {
+                    if (o instanceof Wall) {
                         throw new IOException("objeto em cima de uma parede em " + line);
+                    } else if (o instanceof MovableObject) {
+                        throw new IOException("posicao ocupada em " + line);
                     }
                 }
 

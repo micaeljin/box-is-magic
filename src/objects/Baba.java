@@ -4,7 +4,6 @@ import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-
 public class Baba extends GameCharacter {
 
     public Baba(Point2D position, Direction direction) {

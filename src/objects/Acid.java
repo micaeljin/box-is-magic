@@ -1,6 +1,4 @@
 package objects;
-import objects.Pushable;
-import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Point2D;
 
 public class Acid extends PushableObject implements Interactable {

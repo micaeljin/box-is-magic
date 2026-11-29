@@ -5,7 +5,6 @@ import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
 
 public abstract class MovableObject extends GameObject {
-    
 
     public MovableObject(Point2D position) {
         super(position);
