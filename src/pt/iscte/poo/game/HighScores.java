@@ -11,10 +11,12 @@ public class HighScores {
     private final File file;
     private final List<Score> scores = new ArrayList<>();
     
+    // construtor: guarda o ficheiro onde ficam os highscores
     public HighScores(String fileName) {
         file = new File(fileName);
     }
 
+    // le os scores do ficheiro e ordena-os
     public void load() {
         scores.clear();
         Scanner sc = null;
@@ -40,6 +42,7 @@ public class HighScores {
         scores.sort(null);
     }
 
+    // adiciona um score e mantem so os MAX_SCORES melhores
     public void add(Score s) {
         scores.add(s);
         scores.sort(null);
@@ -48,6 +51,7 @@ public class HighScores {
         }
     }
 
+    // escreve os scores no ficheiro
     public void save() {
         PrintWriter pw = null;
         try {
@@ -62,6 +66,7 @@ public class HighScores {
         }
     }
 
+    // devolve o texto com a lista dos highscores
     public String showHighScores() {
         String results = "";
 

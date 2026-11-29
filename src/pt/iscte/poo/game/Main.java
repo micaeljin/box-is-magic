@@ -4,6 +4,7 @@ import pt.iscte.poo.gui.ImageGUI;
 
 public class Main {
 
+	// ponto de entrada: abre a janela e liga o GameEngine ao ImageGUI
 	public static void main(String[] args) {
 		ImageGUI gui = ImageGUI.getInstance();
 		gui.setStatusMessage("Good luck!");

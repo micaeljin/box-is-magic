@@ -36,36 +36,44 @@ public class Room {
     private String roomName;
     private Baba player;
 
+    // construtor: cria uma sala vazia
     public Room() {
         objects = new ArrayList<>();
     }
 
+    // guarda o nome da sala (nome do ficheiro)
     private void setName(String name) {
         roomName = name;
     }
 
+    // devolve o nome da sala
     public String getName() {
         return roomName;
     }
 
+    // adiciona um objeto a sala (sem o mostrar na janela)
     public void addObject(GameObject obj) {
         objects.add(obj);
     }
 
+    // adiciona um objeto a sala e mostra-o na janela
     public void addToGame(GameObject obj) {
         objects.add(obj);
         ImageGUI.getInstance().addImage(obj);
     }
 
+    // remove um objeto da sala e da janela
     public void removeObject(GameObject obj) {
         objects.remove(obj);
         ImageGUI.getInstance().removeImage(obj);
     }
 
+    // devolve todos os objetos da sala
     public List<GameObject> getObjects() {
         return objects;
     }
 
+    // devolve os objetos que estao numa posicao
     public List<GameObject> getObjectsAt(Point2D position) {
         List<GameObject> res = new ArrayList<>();
         for (GameObject ob: objects) {
@@ -76,6 +84,7 @@ public class Room {
         return res;
     }
 
+    // cria o objeto estatico correspondente a um caracter do mapa (null se nao houver)
     private static GameObject createStaticObject(char c, Point2D p) {
         if (c == 'X') {
             return new Wall(p);
@@ -90,6 +99,7 @@ public class Room {
         }
     }
 
+    // cria o objeto movel correspondente a um nome do ficheiro (null se nao existir)
     private static GameObject createMovableObject(String s, Point2D p) {
         if (s.equals("rock")) {
             return new Rock(p);
@@ -116,6 +126,7 @@ public class Room {
         }
     }
     
+    // le um ficheiro de nivel e cria a sala; lanca excecao se o formato for invalido
     public static Room readRoom(File f) throws IOException, NumberFormatException {
         Room r = new Room();
         r.setName(f.getName());
@@ -249,6 +260,7 @@ public class Room {
         return r;
     }
 
+    // devolve a baba da sala
     public Baba getPlayer() {
         return player;
     }

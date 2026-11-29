@@ -6,10 +6,12 @@ import pt.iscte.poo.utils.Direction;
 
 public abstract class MovableObject extends GameObject {
 
+    // construtor: cria o objeto movel na posicao dada
     public MovableObject(Point2D position) {
         super(position);
     }
 
+    // tenta mover o objeto na direcao d, empurrando o que estiver a frente; devolve true se se mexeu
     public boolean move(Direction d) {
         Point2D dest = getPosition().plus(d.asVector());
         Room r = GameEngine.getInstance().getCurrentRoom();

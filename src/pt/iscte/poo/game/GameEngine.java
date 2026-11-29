@@ -33,24 +33,29 @@ public class GameEngine implements Observer {
     private HighScores highscores = new HighScores("src/pt/iscte/poo/game/highscores.txt");
     private double startTime;
 
+    // construtor: carrega os highscores e o primeiro nivel
     private GameEngine() {
         highscores.load();
         loadRoom();
         startTime =  ImageGUI.getInstance().getTicks();
     }
 
+	// devolve a unica instancia do GameEngine (singleton)
 	public static GameEngine getInstance() {
 		return INSTANCE;
 	}
 
-    public Room getCurrentRoom() { 
+    // devolve o nivel (sala) que esta a ser jogado
+    public Room getCurrentRoom() {
         return currentRoom; 
     }
 
+    // devolve o gestor das regras ativas (MOVE, STOP, WIN)
     public RuleManager getRules() {
         return rules;
     }
 
+    // le o ficheiro do nivel n e mostra-o na janela; termina o jogo se o nivel for invalido
     private void loadRoom() {
         File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");
         if (!f.exists()) {
@@ -72,27 +77,32 @@ public class GameEngine implements Observer {
         }
     }
 
+    // pede para reiniciar o nivel atual (feito no fim do proximo update)
     public void requestRestart() {
         restartRequested = true;
     }
 
+    // pede para passar ao nivel seguinte (feito no fim do proximo update)
     public void requestNextLevel() {
         nextLevelRequested = true;
     }
 
+    // atualiza a barra de estado com o nivel, os movimentos e o tempo
     public void updateStatus() {
         double time = (ImageGUI.getInstance().getTicks() - startTime) * 0.5;
         ImageGUI.getInstance().setStatusMessage("Level: " + n + " | Movimentos: " + moves + " | Total: " + total + " | Time: " + time + "s" + " | R: reiniciar");
     }
 
+    // fim do jogo (ultimo nivel ganho): guarda o score e mostra os highscores
     public void endGame() {
         gameOver = true;
         double endTime = (ImageGUI.getInstance().getTicks() - startTime) * 0.5;
         highscores.add(new Score(total, endTime));
-        ImageGUI.getInstance().showMessage("Ganhaste o jogo!", highscores.showHighScores());
+        ImageGUI.getInstance().showMessage("Ganhaste o jogo!", "Moves: " + total + " Time: " + endTime + "\n\n" + highscores.showHighScores());
         highscores.save();
     }
 
+    // mostra o erro do nivel invalido e fecha o programa
     private void invalidLevel(String message) {
         gameOver = true;
         System.err.println("Nivel invalido (room" + n + ".txt): " + message);
@@ -100,6 +110,7 @@ public class GameEngine implements Observer {
         System.exit(1);
     }
 
+    // chamado pelo ImageGUI em cada tecla e em cada tick: trata a tecla, os ticks, o restart e a mudanca de nivel
     @Override
     public void update(Observed source) {
 
@@ -151,6 +162,7 @@ public class GameEngine implements Observer {
         ImageGUI.getInstance().update();
     }
 
+    // processa um tick: avanca os objetos Tickable (ex: bomba) e volta a verificar as regras
     private void processTick() {
         lastTickProcessed++;
 
@@ -168,6 +180,7 @@ public class GameEngine implements Observer {
         updateStatus();
     }
 
+    // devolve a baba do nivel atual (ou null se nao houver nivel carregado)
     public Baba getPlayer() {
         return currentRoom == null ? null : currentRoom.getPlayer();
     }

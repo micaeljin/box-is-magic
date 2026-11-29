@@ -10,7 +10,7 @@ XX        X
 X  xx   ggX
 XXXXXXXXXXX
 
-baba,2,2,r
+baba,3,3,r
 box,3,4
 box,3,5
 wordBox,5,3
