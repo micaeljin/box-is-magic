@@ -22,8 +22,9 @@ public class GameEngine implements Observer {
     private Room currentRoom;
     private int lastTickProcessed = 0;
 
-    private int move = 0;
-    private int n = 2;
+    private int total = 0;
+    private int moves = 0;
+    private int n = 100;
 
     private boolean restartRequested = false;
     private boolean nextLevelRequested = false;
@@ -34,6 +35,7 @@ public class GameEngine implements Observer {
     private double startTime;
 
     private GameEngine() {
+        highscores.load();
         loadRoom();
         startTime =  ImageGUI.getInstance().getTicks();
     }
@@ -50,22 +52,21 @@ public class GameEngine implements Observer {
         return rules;
     }
 
+
+
     private void loadRoom() {
         File f = new File(ROOMS_DIRECTORY + "/room" + n + ".txt");
         if (!f.exists()) {
-            endGame();
-            return;
+            invalidLevel("o ficheiro " + f.getName() + " nao existe");
         }
 
         try {
             currentRoom = Room.readRoom(f);
             ImageGUI.getInstance().clearImages();
             ImageGUI.getInstance().addImages(currentRoom.getObjects());
+            moves = 0;
             updateStatus();
-            
-            highscores.load();
         } catch (IOException | NumberFormatException e) {
-            ImageGUI.getInstance().showMessage("Nivel invalido", "Nivel invalido");
             ImageGUI.getInstance().showMessage("Nivel invalido", e.getMessage());
             n++;
             loadRoom();
@@ -81,15 +82,23 @@ public class GameEngine implements Observer {
     }
 
     public void updateStatus() {
-        ImageGUI.getInstance().setStatusMessage("Level: " + n + " Moves: " + move);
+        double time = (ImageGUI.getInstance().getTicks() - startTime) * 0.5;
+        ImageGUI.getInstance().setStatusMessage("Level: " + n + " | Movimentos: " + moves + " | Total: " + total + " | Time: " + time + "s" + " | R: reiniciar");
     }
 
     public void endGame() {
         gameOver = true;
-        double endTime = ImageGUI.getInstance().getTicks() - startTime;
-        highscores.add(new Score(move, endTime));
+        double endTime = (ImageGUI.getInstance().getTicks() - startTime) * 0.5;
+        highscores.add(new Score(total, endTime));
         ImageGUI.getInstance().showMessage("Ganhaste o jogo!", highscores.showHighScores());
         highscores.save();
+    }
+
+    private void invalidLevel(String message) {
+        gameOver = true;
+        System.err.println("Nivel invalido (room" + n + ".txt): " + message);
+        ImageGUI.getInstance().showMessage("Nivel invalido", message);
+        System.exit(1);
     }
 
     @Override
@@ -102,7 +111,8 @@ public class GameEngine implements Observer {
                 Direction d = Direction.directionFor(k);
                 
                 if (getPlayer().move(d)) {
-                    move += 1;
+                    total += 1;
+                    moves += 1;
                     
                     rules.update(currentRoom);
                     if (rules.hasConflict()) {

@@ -1,7 +1,6 @@
 package pt.iscte.poo.game;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +28,7 @@ import objects.WordIs;
 import objects.WordMove;
 import objects.WordStop;
 import objects.WordWin;
+import objects.Acid;
 
 public class Room {
 
@@ -76,15 +76,15 @@ public class Room {
         return res;
     }
 
-    public boolean canMove(Point2D position) {
-        List<GameObject> objs = getObjectsAt(position);
-        for (GameObject obj: objs) {
-            if (!obj.isTransposable()) {
-                return false;
-            }
-        }
-        return true;
-    }
+    // public boolean canMove(Point2D position) {
+    //     List<GameObject> objs = getObjectsAt(position);
+    //     for (GameObject obj: objs) {
+    //         if (!obj.isTransposable()) {
+    //             return false;
+    //         }
+    //     }
+    //     return true;
+    // }
 
     private static GameObject createStaticObject(char c, Point2D p) {
         if (c == 'X') {
@@ -119,6 +119,8 @@ public class Room {
             return new WordMove(p);
         } else if (s.equals("wordWin")) {
             return new WordWin(p);
+        } else if (s.equals("acid")) {
+            return new Acid(p);
         } else {
             return null;
         }
@@ -126,97 +128,124 @@ public class Room {
     
 
 
-    public static Room readRoom(File f) throws FileNotFoundException, IOException {
+
+    public static Room readRoom(File f) throws IOException, NumberFormatException {
         Room r = new Room();
         r.setName(f.getName());
-
         Scanner sc = null; 
+
         try {
             sc = new Scanner(f);
-
             if (!sc.hasNextLine()) {
                 throw new IOException("ficheiro vazio");
             }
 
+            // tem de ter exatamente 2 valores separados por virgula: colunas,linhas
             String[] parts = sc.nextLine().trim().split(",");
             if (parts.length != 2) {
                 throw new IOException("linha das dimensoes invalida");
             }
             
-            int rows = Integer.parseInt(parts[1]);
-            int cols = Integer.parseInt(parts[0]);
+            // o 1o valor e o numero de colunas (largura) e o 2o o numero de linhas (altura)
+            // parseInt lanca NumberFormatException se nao forem numeros
+            int rows = Integer.parseInt(parts[1].trim());
+            int cols = Integer.parseInt(parts[0].trim());
             
+            // o mapa tem de ter pelo menos 1 linha e 1 coluna
             if (rows <= 0 || cols <= 0) {
                 throw new IOException("dimensoes invalidas");
             }
 
-            
-            // ler os objetos estaticos
+            // criar objetos estaticos
             for (int y = 0; y < rows; y++) {
 
+                // o ficheiro acabou antes de ler todas as linhas do mapa
                 if (!sc.hasNextLine()) {
                     throw new IOException("o mapa tem menos de " + rows + " linhas");
                 }
                 
                 String line = sc.nextLine();
                 int x = 0;
+
+                // cada caracter da linha corresponde a uma coluna x
                 for (char c: line.toCharArray()) {
                     Point2D p = new Point2D(x, y);
                     r.addObject(new Dirt(p));
                     GameObject object = createStaticObject(c, p);
+
+                    // so o espaco pode nao ter objeto; qualquer outro caracter desconhecido e erro
+                    if (object == null && c != ' ') {
+                        throw new IOException("caracter desconhecido '" + c + "' em (" + x + "," + y + ")");
+                    }
                     x++;
-                    
+
                     if (object != null) {
                         r.addObject(object);
                     }
                 }
 
+                // no fim da linha, x e o numero de caracteres lidos: tem de ser igual a cols
                 if (x != cols) {
-                    throw new IOException("o mapa tem menos de " + cols + " colunas");
+                    throw new IOException("a linha " + y + " tem " + x + " colunas em vez de " + cols);
                 }
             }
 
+            // criar objetos moveis 
             while (sc.hasNextLine()) {
                 String line = sc.nextLine().trim();
+                
                 if (line.isEmpty()) continue;
-
+                
                 parts = line.split(",");
-                String name = parts[0];
+                String name = parts[0].trim();
                 boolean isBaba = name.equals("baba");
 
+                // a baba tem 4 campos (tem direcao), os outros objetos tem 3
                 if ((isBaba && parts.length != 4) || (!isBaba && parts.length != 3)) {
                     throw new IOException("numero de campos errado em " + line);
                 }
 
-                int x = Integer.parseInt(parts[1]);
-                int y = Integer.parseInt(parts[2]);
+                // coordenadas do objeto (NumberFormatException se nao forem numeros)
+                int x = Integer.parseInt(parts[1].trim());
+                int y = Integer.parseInt(parts[2].trim());
 
                 if (x < 0 || x >= cols || y < 0 || y >= rows) {
                     throw new IOException("posicao (" + x + "," + y + ") fora do mapa");
                 }
 
+                // nao pode haver nada nao transponivel nessa posicao (paredes ou outros objetos ja colocados)
                 Point2D p = new Point2D(x, y);
+                for (GameObject o : r.getObjectsAt(p)) {
+                    if (!o.isTransposable()) {
+                        throw new IOException("objeto em cima de uma parede em " + line);
+                    }
+                }
 
                 if (isBaba) {
+                    // so pode existir uma baba por nivel
                     if (r.player != null) {
                         throw new IOException("o nivel tem mais do que uma baba");
                     }
+
+                    // converter a letra da direcao (u/d/l/r) numa Direction
                     try {
                         r.player = new Baba(p, GameCharacter.directionFromLetter(parts[3]));
                     } catch (IllegalArgumentException e) {
-                        throw new IOException("direcao desconhecida");
+                        throw new IOException("direcao desconhecida"+ ": " + line);
                     }
                     r.addObject(r.player);
                 } else {
+                    // criar o objeto movel pelo nome (devolve null se o nome nao existir)
                     GameObject object = createMovableObject(name, p);
                     if (object == null) {
-                        throw new IOException("objeto desconhecido");
+                        throw new IOException("objeto desconhecido"+ ": " + line);
                     }
                     r.addObject(object);
                 }
             }
 
             
+            // um nivel sem baba nao pode ser jogado
             if (r.player == null) {
                 throw new IOException("o nivel nao tem baba");
             }

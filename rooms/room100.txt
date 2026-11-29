@@ -4,7 +4,7 @@ X         X
 X H       X
 X         X
 X         X
-X         X
+X          X
 X         X
 XX        X
 X  xx   ggX
@@ -23,3 +23,4 @@ wordWin,8,6
 rock,8,7
 bomb,8,3
 flag,4,6
+acid,4,7
