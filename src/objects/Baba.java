@@ -1,10 +1,9 @@
 package objects;
 
-import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Baba extends GameCharacter {
+public class Baba extends PlayableCharacter {
 
     // construtor: cria a baba na posicao dada, virada para a direcao dada
     public Baba(Point2D position, Direction direction) {
@@ -27,17 +26,4 @@ public class Baba extends GameCharacter {
     public int getLayer() {
         return 3;
     }
-
-    // se a baba cair num buraco, o nivel recomeca
-    @Override 
-    public void fallInto(Hole hole) {
-        GameEngine.getInstance().requestRestart();
-    }
-
-    // se a baba for destruida, o nivel recomeca
-    @Override 
-    public void destroy() {
-        GameEngine.getInstance().requestRestart();
-    }
-
 }

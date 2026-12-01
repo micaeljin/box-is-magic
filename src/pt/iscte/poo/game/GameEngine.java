@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import objects.Baba;
+import objects.NonPlayableCharacter;
 import objects.GameObject;
 import objects.Tickable;
 import pt.iscte.poo.gui.ImageGUI;
@@ -23,7 +24,7 @@ public class GameEngine implements Observer {
 
     private int total = 0;
     private int moves = 0;
-    private int n = 100;
+    private int n = 0;
 
     private boolean restartRequested = false;
     private boolean nextLevelRequested = false;
@@ -119,8 +120,14 @@ public class GameEngine implements Observer {
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
-                
+
                 if (getPlayer().move(d)) {
+                    for (GameObject o: new ArrayList<>(currentRoom.getObjects())) {
+                        if (o instanceof NonPlayableCharacter && currentRoom.getObjects().contains(o)) {
+                            ((NonPlayableCharacter) o).onPlayerMoved(d);
+                        }
+                    }
+                    
                     total += 1;
                     moves += 1;
                     

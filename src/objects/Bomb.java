@@ -34,7 +34,7 @@ public class Bomb extends PushableObject implements Tickable{
     @Override 
     public boolean push(Direction d, GameObject pusher) {
         boolean moved = super.push(d, pusher);
-        if (moved && pusher instanceof GameCharacter) {
+        if (moved && pusher instanceof PlayableCharacter) {
             lit = true;
         }
         return moved;

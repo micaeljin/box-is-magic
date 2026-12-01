@@ -8,7 +8,9 @@ import java.util.List;
 import objects.Baba;
 import objects.Dirt;
 import objects.GameObject;
+import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 import java.util.Scanner;
@@ -35,6 +37,8 @@ public class Room {
     private List<GameObject> objects;
     private String roomName;
     private Baba player;
+    private int width;
+    private int height;
 
     // construtor: cria uma sala vazia
     public Room() {
@@ -49,6 +53,11 @@ public class Room {
     // devolve o nome da sala
     public String getName() {
         return roomName;
+    }
+
+    // indica se a posicao p esta dentro dos limites da grelha de jogo
+    public boolean isInside(Point2D p) {
+        return p.getX() >= 0 && p.getX() < width && p.getY() >= 0 && p.getY() < height;
     }
 
     // adiciona um objeto a sala (sem o mostrar na janela)
@@ -121,6 +130,8 @@ public class Room {
             return new WordWin(p);
         } else if (s.equals("acid")) {
             return new Acid(p);
+        } else if (s.equals("ghost")) {
+            return new Ghost(p, Direction.LEFT);
         } else {
             return null;
         }
@@ -153,6 +164,8 @@ public class Room {
             if (rows <= 0 || cols <= 0) {
                 throw new IOException("dimensoes invalidas");
             }
+            r.width = cols;
+            r.height = rows;
 
             // criar objetos estaticos
             for (int y = 0; y < rows; y++) {
@@ -255,7 +268,6 @@ public class Room {
                 sc.close();
             }
         }
-
 
         return r;
     }

@@ -15,13 +15,16 @@ public abstract class MovableObject extends GameObject {
     public boolean move(Direction d) {
         Point2D dest = getPosition().plus(d.asVector());
         Room r = GameEngine.getInstance().getCurrentRoom();
+        if (!r.isInside(dest)) {
+            return false;
+        }
 
         for (GameObject o: r.getObjectsAt(dest)) {
             if (o instanceof Pushable && ((Pushable) o).canBePushedBy(this)) {
                 if (!((Pushable) o).push(d, this)) {
                     return false;
                 }
-            } else if (!o.isTransposable()) {
+            } else if (!canPassThrough(o)) {
                 return false;
             }
         }
@@ -35,5 +38,10 @@ public abstract class MovableObject extends GameObject {
         }
         
         return true;
+    }
+
+    // indica se este objeto pode passar por o (por omissao, so se o for transponivel)
+    public boolean canPassThrough(GameObject o) {
+        return o.isTransposable();
     }
 }

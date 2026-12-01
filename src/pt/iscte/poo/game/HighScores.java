@@ -46,7 +46,7 @@ public class HighScores {
     public void add(Score s) {
         scores.add(s);
         scores.sort(null);
-        if (scores.size() > MAX_SCORES) {
+        while (scores.size() > MAX_SCORES) {
             scores.remove(scores.size() - 1);
         }
     }

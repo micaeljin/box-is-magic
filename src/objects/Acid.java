@@ -29,7 +29,7 @@ public class Acid extends PushableObject implements Interactable {
     // so pode ser empurrado por objetos que nao sejam personagens nem pedras
     @Override
     public boolean canBePushedBy(GameObject pusher) {
-        return !(pusher instanceof GameCharacter || pusher instanceof Rock);
+        return !(pusher instanceof PlayableCharacter || pusher instanceof Rock);
     }
 
     // destroi a pedra ou a personagem que entra no acido

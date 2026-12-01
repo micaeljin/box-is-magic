@@ -36,7 +36,7 @@ public class Flag extends PushableObject implements Interactable{
     // a personagem que chega a bandeira passa de nivel
     @Override 
     public void interact(GameObject other) {
-        if (other instanceof GameCharacter) {
+        if (other instanceof PlayableCharacter) {
             GameEngine.getInstance().requestNextLevel();
         }
     }

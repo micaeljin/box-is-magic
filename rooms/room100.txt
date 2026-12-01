@@ -19,8 +19,13 @@ wordMove,5,6
 wordStop,7,3
 wordBox,7,7
 wordIs,7,5
-wordWin,8,6
+wordWin,6,5
+rock,8,6
 rock,8,7
 bomb,8,3
 flag,4,6
 acid,4,7
+ghost,1,1
+ghost,9,8
+ghost,1,8
+ghost,9,1
