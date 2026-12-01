@@ -17,12 +17,6 @@ public class Wall extends StaticObject {
         return "wall";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 1;
-    }
-
     // as paredes nao podem ser atravessadas
     @Override 
     public boolean isTransposable() {

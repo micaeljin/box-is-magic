@@ -12,10 +12,4 @@ public class Rock extends PushableObject {
     public String getName() {
         return "rock";
     }
-
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
 }

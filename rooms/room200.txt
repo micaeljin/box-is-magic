@@ -1,0 +1,21 @@
+11,10
+XXXXXXXXXXX
+X         X
+X H       X
+X         X
+X         X
+X         X
+X         X
+XX        X
+X  xx   ggX
+XXXXXXXXXXX
+
+baba,3,4,r
+rock,4,4
+rock,6,3
+rock,4,6
+wordBox,3,6
+ghost,5,4
+ghost,9,8
+ghost,1,8
+ghost,9,1

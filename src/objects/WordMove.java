@@ -14,12 +14,6 @@ public class WordMove extends PropertyWord{
         return "word-move";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // propriedade que esta palavra ativa numa regra (MOVE)
     @Override 
     public Property getProperty() {

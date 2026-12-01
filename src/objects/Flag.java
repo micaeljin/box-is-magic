@@ -15,12 +15,6 @@ public class Flag extends PushableObject implements Interactable{
         return "flag";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // a bandeira pode ser atravessada
     @Override 
     public boolean isTransposable() {

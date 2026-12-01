@@ -17,12 +17,6 @@ public class Hole extends StaticObject implements Interactable{
         return "hole";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 1;
-    }
-
     // se o buraco nao estiver tapado, o objeto que entra cai nele
     @Override 
     public void interact(GameObject other) {

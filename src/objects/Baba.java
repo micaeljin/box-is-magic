@@ -20,10 +20,4 @@ public class Baba extends PlayableCharacter {
             default: return "baba-r";
         }
     }
-
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 3;
-    }
 }

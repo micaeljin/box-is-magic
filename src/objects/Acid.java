@@ -14,12 +14,6 @@ public class Acid extends PushableObject implements Interactable {
         return "acid";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // o acido pode ser atravessado
     @Override 
     public boolean isTransposable() {

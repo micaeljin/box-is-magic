@@ -14,12 +14,6 @@ public class WordStop extends PropertyWord{
         return "word-stop";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // propriedade que esta palavra ativa numa regra (STOP)
     @Override 
     public Property getProperty() {

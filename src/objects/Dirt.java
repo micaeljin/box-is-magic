@@ -15,7 +15,7 @@ public class Dirt extends StaticObject {
         return "dirt";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
+    // o chao fica na camada 0, por baixo de tudo (redefine a camada 1 do StaticObject)
     @Override
     public int getLayer() {
         return 0;

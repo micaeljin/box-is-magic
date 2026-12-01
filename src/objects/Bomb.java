@@ -24,12 +24,6 @@ public class Bomb extends PushableObject implements Tickable{
         return "bomb";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // empurra a bomba; se foi uma personagem a empurrar, acende o rastilho
     @Override 
     public boolean push(Direction d, GameObject pusher) {

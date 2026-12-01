@@ -14,12 +14,6 @@ public class WordWin extends PropertyWord{
         return "word-win";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // propriedade que esta palavra ativa numa regra (WIN)
     @Override 
     public Property getProperty() {

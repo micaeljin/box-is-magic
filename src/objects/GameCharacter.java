@@ -34,5 +34,11 @@ public abstract class GameCharacter extends MovableObject {
     // devolve a direcao para onde a personagem esta virada
     public Direction getDirection() {
         return direction;
-    } 
+    }
+
+    // camada de desenho comum a todas as personagens (ficam por cima dos outros objetos)
+    @Override
+    public int getLayer() {
+        return 3;
+    }
 }

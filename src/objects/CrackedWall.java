@@ -15,10 +15,4 @@ public class CrackedWall extends StaticObject {
         return "cracked-wall";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 1;
-    }
-
 }

@@ -22,8 +22,14 @@ public abstract class PushableObject extends MovableObject implements Pushable {
     }
 
     // por omissao, pode ser empurrado por qualquer objeto
-    @Override 
+    @Override
     public boolean canBePushedBy(GameObject pusher) {
         return true;
+    }
+
+    // camada de desenho comum a todos os objetos empurraveis (numeros maiores ficam por cima)
+    @Override
+    public int getLayer() {
+        return 2;
     }
 }

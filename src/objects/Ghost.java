@@ -23,12 +23,6 @@ public class Ghost extends NonPlayableCharacter implements Interactable {
         }
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 3;
-    }
-
     // o fantasma move-se sempre na direcao oposta a do jogador
     @Override
     public void onPlayerMoved(Direction d) {

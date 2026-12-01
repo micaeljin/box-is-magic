@@ -19,12 +19,6 @@ public class Box extends PushableObject implements Interactable{
         return "box";
     }
 
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
-
     // atalho para as regras ativas do jogo
     private RuleManager rules() {
         return GameEngine.getInstance().getRules();

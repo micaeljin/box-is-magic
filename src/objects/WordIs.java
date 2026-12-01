@@ -13,10 +13,4 @@ public class WordIs extends WordObject {
     public String getName() {
         return "word-is";
     }
-
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override 
-    public int getLayer() {
-        return 2;
-    }
 }

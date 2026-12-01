@@ -14,10 +14,4 @@ public class Grass extends StaticObject {
     public String getName() {
         return "grass";
     }
-
-    // camada de desenho (numeros maiores ficam por cima)
-    @Override
-    public int getLayer() {
-        return 1;
-    }
 }

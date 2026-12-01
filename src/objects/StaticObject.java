@@ -14,4 +14,10 @@ public abstract class StaticObject extends GameObject {
     public void destroy() {
         return;
     }
+
+    // camada de desenho comum aos objetos estaticos (numeros maiores ficam por cima)
+    @Override
+    public int getLayer() {
+        return 1;
+    }
 }
