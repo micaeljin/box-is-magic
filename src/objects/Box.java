@@ -46,7 +46,7 @@ public class Box extends PushableObject implements Interactable{
     // com BOX IS WIN ativo, a personagem que entra na caixa passa de nivel
     @Override 
     public void interact(GameObject other) {
-        if (other instanceof PlayableCharacter && rules().isActive(Property.WIN)) {
+        if (other instanceof PlayableCharacter && rules().isActive(Property.WIN) && !inHole) {
             GameEngine.getInstance().requestNextLevel();
         }
     }

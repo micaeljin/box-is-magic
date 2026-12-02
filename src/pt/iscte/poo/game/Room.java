@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import objects.Baba;
+import objects.Barrel;
 import objects.Dirt;
 import objects.GameObject;
 import objects.Ghost;
@@ -22,6 +23,7 @@ import objects.CrackedWall;
 import objects.Hole;
 import objects.MovableObject;
 import objects.Rock;
+import objects.Tree;
 import objects.Flag;
 import objects.Box;
 import objects.Bomb;
@@ -103,6 +105,8 @@ public class Room {
             return new Grass(p);
         } else if (c == 'H') {
               return new Hole(p);
+        } else if (c == 'T') {
+              return new Tree(p);
         } else {
             return null;
         }
@@ -118,6 +122,8 @@ public class Room {
             return new Box(p);
         } else if (s.equals("bomb")) {
             return new Bomb(p);
+        } else if (s.equals("barrel")) {
+            return new Barrel(p);
         } else if (s.equals("wordIs")) {
             return new WordIs(p);
         } else if (s.equals("wordBox")) {
