@@ -24,6 +24,7 @@ import objects.Wall;
 import objects.CrackedWall;
 import objects.Hole;
 import objects.MovableObject;
+import objects.Portal;
 import objects.Rock;
 import objects.Tree;
 import objects.Flag;
@@ -111,6 +112,8 @@ public class Room {
               return new Tree(p);
         } else if (c == 'D') {
               return new Door(p);
+        } else if (c == 'P') {
+            return new Portal(p);
         } else {
             return null;
         }
@@ -269,6 +272,13 @@ public class Room {
                 }
             }
 
+            int portals = 0;
+            for (GameObject o : r.objects) {
+                if (o instanceof Portal) portals++;
+            }
+            if (portals != 0 && portals != 2) {
+                throw new IOException("o nivel tem " + portals + " portais (tem de ter 0 ou 2)");
+            }
             
             // um nivel sem baba nao pode ser jogado
             if (r.player == null) {
