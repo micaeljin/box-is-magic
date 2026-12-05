@@ -8,6 +8,8 @@ import java.util.List;
 import objects.Baba;
 import objects.Barrel;
 import objects.Dirt;
+import objects.Door;
+import objects.Key;
 import objects.GameObject;
 import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
@@ -107,6 +109,8 @@ public class Room {
               return new Hole(p);
         } else if (c == 'T') {
               return new Tree(p);
+        } else if (c == 'D') {
+              return new Door(p);
         } else {
             return null;
         }
@@ -138,6 +142,8 @@ public class Room {
             return new Acid(p);
         } else if (s.equals("ghost")) {
             return new Ghost(p, Direction.LEFT);
+        } else if (s.equals("key")) {
+            return new Key(p);
         } else {
             return null;
         }

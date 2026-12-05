@@ -9,11 +9,13 @@ DECLARACAO DE USO DE INTELIGENCIA ARTIFICIAL - Box is Magic (POO 2026/2027)
 - Propor a hierarquia inicial de classes e interfaces, e onde encaixar o Acid e o Ghost.
 - Explicar e sugerir codigo para: empurrar objetos, interacoes, regras, bomba, highscores e excecoes na leitura dos niveis.
 - Rever o codigo e apontar erros.
-- Primeira versao do README e deste ficheiro.
+- Sugerir novos objetos para implementar (extra) para testar a flexibilidade do código.
+- Criar os ficheiros .gif para os novos objetos
+- Primeira versao do README e do UsoIA.
 
 3. Seccoes do codigo
 
 - objects: GameObject, StaticObject, MovableObject, GameCharacter, PushableObject, WordObject, PropertyWord, Box, Bomb, Hole, Flag, Wall, Acid, Ghost; Pushable, Interactable, Tickable, Property.
 - pt.iscte.poo.game: GameEngine, Room, RuleManager, HighScores, Score.
 
-As sugestoes foram adaptadas e integradas por nos, que escrevemos e testamos o codigo final e o sabemos explicar.
+As sugestoes foram adaptadas e integradas por nos, que escrevemos e testamos o codigo final e sabemos explicar.
