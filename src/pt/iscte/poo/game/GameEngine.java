@@ -24,7 +24,7 @@ public class GameEngine implements Observer {
 
     private int total = 0;
     private int moves = 0;
-    private int n = 4;
+    private int n = 0;
 
     private boolean restartRequested = false;
     private boolean nextLevelRequested = false;
