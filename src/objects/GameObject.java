@@ -27,11 +27,6 @@ public abstract class GameObject implements ImageTile {
         return true;
     }
 
-    // por omissao, o objeto que cai num buraco desaparece
-    public void fallInto(Hole hole) {
-        GameEngine.getInstance().getCurrentRoom().removeObject(this);
-    }
-
     // por omissao, o objeto destruido e removido do nivel
     public void destroy() {
         GameEngine.getInstance().getCurrentRoom().removeObject(this);

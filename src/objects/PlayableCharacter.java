@@ -16,10 +16,4 @@ public abstract class PlayableCharacter extends GameCharacter {
     public void destroy() {
         GameEngine.getInstance().requestRestart();
     }
-
-    //cair no buraco mata o jogador
-    @Override
-    public void fallInto(Hole hole){
-        destroy();
-    }
 }

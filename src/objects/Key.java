@@ -15,7 +15,8 @@ public class Key extends PushableObject{
         return "key";
     }
 
-    @Override 
+    // a chave pode entrar na porta para a abrir
+    @Override
     public boolean canPassThrough(GameObject o) {
         return o instanceof Door || super.canPassThrough(o);
     }

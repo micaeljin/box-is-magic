@@ -36,10 +36,8 @@ public class Box extends PushableObject implements Interactable{
         return !inHole && rules().isActive(Property.MOVE);
     }
 
-    // ao cair num buraco, tapa-o e fica presa nele
-    @Override
-    public void fallInto(Hole hole) {
-        hole.cover();
+    // marca a caixa como presa num buraco
+    public void setInHole() {
         inHole = true;
     }
 

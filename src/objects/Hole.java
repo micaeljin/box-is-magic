@@ -17,11 +17,15 @@ public class Hole extends StaticObject implements Interactable{
         return "hole";
     }
 
-    // se o buraco nao estiver tapado, o objeto que entra cai nele
-    @Override 
+    // se o buraco nao estiver tapado: a caixa tapa-o e fica presa, os outros objetos sao destruidos
+    @Override
     public void interact(GameObject other) {
-        if (!covered) {
-            other.fallInto(this);
+        if (covered) return;
+        if (other instanceof Box) {
+            cover();
+            ((Box) other).setInHole();
+        } else {
+            other.destroy();
         }
     }
 
