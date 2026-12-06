@@ -73,8 +73,6 @@ public class GameEngine implements Observer {
             updateStatus();
         } catch (IOException | NumberFormatException e) {
             invalidLevel(e.getMessage());
-            n++;
-            loadRoom();
         }
     }
 

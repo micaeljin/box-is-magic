@@ -9,6 +9,7 @@ X    g   X
 X        X
 X        X
 XXXXXXXXXX
+
 baba,2,7,r
 key,2,6
 flag,2,2

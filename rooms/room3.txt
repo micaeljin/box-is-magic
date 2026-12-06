@@ -25,8 +25,8 @@ rock,8,7
 bomb,8,3
 flag,4,6
 acid,4,7
-ghost,1,1
-ghost,9,8
-ghost,1,8
-ghost,9,1
+ghost,1,1,l
+ghost,9,8,r
+ghost,1,8,u
+ghost,9,1,d
 barrel,4,3

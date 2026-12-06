@@ -143,8 +143,6 @@ public class Room {
             return new WordWin(p);
         } else if (s.equals("acid")) {
             return new Acid(p);
-        } else if (s.equals("ghost")) {
-            return new Ghost(p, Direction.LEFT);
         } else if (s.equals("key")) {
             return new Key(p);
         } else {
@@ -152,6 +150,17 @@ public class Room {
         }
     }
     
+    // cria a personagem correspondente a um nome do ficheiro, virada para d (null se nao existir)
+    private static GameCharacter createCharacter(String s, Point2D p, Direction d) {
+        if (s.equals("baba")) {
+            return new Baba(p, d);
+        } else if (s.equals("ghost")) {
+            return new Ghost(p, d);
+        } else {
+            return null;
+        }
+    }
+
     // le um ficheiro de nivel e cria a sala; lanca excecao se o formato for invalido
     public static Room readRoom(File f) throws IOException, NumberFormatException {
         Room r = new Room();
@@ -224,10 +233,9 @@ public class Room {
                 
                 parts = line.split(",");
                 String name = parts[0].trim();
-                boolean isBaba = name.equals("baba");
 
-                // a baba tem 4 campos (tem direcao), os outros objetos tem 3
-                if ((isBaba && parts.length != 4) || (!isBaba && parts.length != 3)) {
+                // as personagens tem 4 campos (tem direcao), os outros objetos tem 3
+                if (parts.length != 3 && parts.length != 4) {
                     throw new IOException("numero de campos errado em " + line);
                 }
 
@@ -249,27 +257,33 @@ public class Room {
                     }
                 }
 
-                if (isBaba) {
-                    // so pode existir uma baba por nivel
+                GameObject object;
+                if (parts.length == 4) {
+                    // converter a letra da direcao (u/d/l/r) numa Direction
+                    Direction dir;
+                    try {
+                        dir = GameCharacter.directionFromLetter(parts[3]);
+                    } catch (IllegalArgumentException e) {
+                        throw new IOException("direcao desconhecida: " + line);
+                    }
+                    object = createCharacter(name, p, dir);
+                } else {
+                    object = createMovableObject(name, p);
+                }
+
+                // nome desconhecido, ou personagem sem direcao / objeto com direcao
+                if (object == null) {
+                    throw new IOException("objeto desconhecido ou numero de campos errado: " + line);
+                }
+
+                // so pode existir uma baba por nivel
+                if (object instanceof Baba) {
                     if (r.player != null) {
                         throw new IOException("o nivel tem mais do que uma baba");
                     }
-
-                    // converter a letra da direcao (u/d/l/r) numa Direction
-                    try {
-                        r.player = new Baba(p, GameCharacter.directionFromLetter(parts[3]));
-                    } catch (IllegalArgumentException e) {
-                        throw new IOException("direcao desconhecida"+ ": " + line);
-                    }
-                    r.addObject(r.player);
-                } else {
-                    // criar o objeto movel pelo nome (devolve null se o nome nao existir)
-                    GameObject object = createMovableObject(name, p);
-                    if (object == null) {
-                        throw new IOException("objeto desconhecido"+ ": " + line);
-                    }
-                    r.addObject(object);
+                    r.player = (Baba) object;
                 }
+                r.addObject(object);
             }
 
             int portals = 0;

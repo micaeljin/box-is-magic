@@ -11,7 +11,7 @@ public abstract class PlayableCharacter extends GameCharacter {
         super(position, direction);
     }
 
-    //a morte do jogador, reinicia o nível
+    //a morte do jogador, reinicia o nivel
     @Override
     public void destroy() {
         GameEngine.getInstance().requestRestart();
